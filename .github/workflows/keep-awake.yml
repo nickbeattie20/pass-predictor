@@ -1,0 +1,54 @@
+name: Keep Streamlit app awake
+
+# Streamlit Community Cloud puts apps to sleep after ~12 hours with no
+# visitors. Opening the app in a real browser every few hours counts as a
+# visit; if it has already gone to sleep, this clicks the wake-up button.
+# A plain curl isn't enough because the app only counts browser sessions.
+
+on:
+  schedule:
+    - cron: "43 */4 * * *"   # every 4 hours
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_URL: ${{ vars.STREAMLIT_APP_URL }}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check app URL is set
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "::error::Set the STREAMLIT_APP_URL repository variable (Settings > Secrets and variables > Actions > Variables)"
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Visit app (and wake it if asleep)
+        shell: python
+        run: |
+          import os
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          with sync_playwright() as p:
+              page = p.chromium.launch().new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+              page.wait_for_timeout(10_000)
+              wake = page.get_by_role("button", name="Yes, get this app back up")
+              if wake.count():
+                  print("App was asleep, waking it up")
+                  wake.first.click()
+                  page.wait_for_timeout(60_000)
+              else:
+                  print("App is awake")
+              # Keep the session open a bit so it registers as a real visit
+              page.wait_for_timeout(20_000)
+              print("Page title:", page.title())
