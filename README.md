@@ -2,7 +2,7 @@
 
 Predicts upcoming passes of weather satellites (Meteor-M2 3/4) and the ISS over a ground station, with a predicted link budget, Doppler shift, and the weather forecast for each pass. I use it to plan reception with my RTL-SDR ground station.
 
-**Live app:** _add your streamlit.app link here_
+**Live app:** https://pass-predictor.streamlit.app/
 
 ## What it does
 - Downloads fresh orbital elements (TLEs) from CelesTrak and propagates them with SGP4 (Skyfield)

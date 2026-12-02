@@ -129,7 +129,7 @@ def weather_at(forecast, when):
 # Data loading
 # ---------------------------------------------------------------------------
 
-MAX_TLE_AGE_DAYS = 2  # a GitHub Action refreshes the saved .tle files daily
+MAX_TLE_AGE_DAYS = 2  # a GitHub Action refreshes the saved .tle files every 6 hours
 
 
 @st.cache_resource(ttl=6 * 3600, show_spinner="Loading orbit data (TLE)...")
@@ -154,7 +154,7 @@ def load_sat(norad_id):
             saved = sats[0]
             age_days = ts.now() - saved.epoch
             if age_days <= MAX_TLE_AGE_DAYS:
-                return saved, ts, f"saved TLE, {age_days * 24:.0f} h old (refreshed daily)"
+                return saved, ts, f"saved TLE, {age_days * 24:.0f} h old (refreshed every 6 h)"
 
     url = f"https://celestrak.org/NORAD/elements/gp.php?CATNR={norad_id}&FORMAT=TLE"
     try:
