@@ -38,7 +38,7 @@ PRESETS = {
 }
 
 LOCATIONS = {
-    "Fort Langley": (49.168567, -122.578429, 10.0),
+    "Fort Langley": (49.17, -122.58, 10.0),
     "UBC Vancouver": (49.265, -123.242, 60.0),
     "Custom": None,
 }

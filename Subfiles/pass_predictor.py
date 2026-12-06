@@ -5,10 +5,10 @@ from zoneinfo import ZoneInfo
 
 VANCOUVER_TZ = ZoneInfo("America/Vancouver")
 
-# Ground station location (Fort Langley)
+# Fort Langley, rounded to town level
 # UBC Vancouver: 49.265, -123.242, 60
-GROUND_LAT = 49.168567
-GROUND_LON = -122.578429
+GROUND_LAT = 49.17
+GROUND_LON = -122.58
 GROUND_ELEV_M = 10
 
 MIN_ELEVATION_DEG = 30.0
